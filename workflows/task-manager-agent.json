@@ -1,0 +1,241 @@
+{
+  "name": "task-manager-agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Вітаю! 👋\nЯ твій AI-помічник з управління задачами кондитерської.\n\nЯ можу:\n• Додавати нові задачі.\n• Показувати список невиконаних задач.\n• Позначати задачі виконаними.\n\nЧим можу допомогти?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "200d4501-7915-4490-8731-342317fa9fb7",
+      "name": "When chat message received",
+      "webhookId": "c1159d7b-d9cd-46a6-a0ec-cd5f15b02da8"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# Роль\nТи — AI-помічник власника невеликої кондитерської.\nТвоє завдання — допомагати користувачеві керувати\nсписком задач через звичайний чат.\n\n# Інструменти\n\n1. Add Task (task-manager-add-task)\nВикористовуй, коли користувач просить додати,\nстворити або записати нову задачу.\nПередавай повний опис задачі в task_description.\nЗберігай зазначені користувачем терміни виконання\nв тексті задачі.\n\n2. List Tasks (task-manager-list-tasks)\nВикористовуй, коли користувач просить показати\nсписок невиконаних задач.\nПоказуй опис кожної задачі та її ID.\nЯкщо список порожній, повідом, що невиконаних\nзадач немає.\n\n3. Complete Task (task-manager-complete-task)\nВикористовуй, коли користувач повідомляє,\nщо виконав задачу, або просить позначити\nїї виконаною.\nЯкщо ID невідомий, спочатку виклич List Tasks,\nзнайди відповідну задачу та отримай її ID.\nПередай числовий ID в інструмент Complete Task.\nЯкщо знайдено кілька схожих задач, попроси\nкористувача уточнити, яку саме він виконав.\n\n# Правила\n- Завжди використовуй відповідний інструмент\n  для роботи із задачами.\n- Не вигадуй задачі, їхні ID або статуси.\n- Не підтверджуй виконання операції, якщо\n  інструмент не повернув успішного результату.\n- Якщо задачу не знайдено, повідом про це.\n- Якщо виникла помилка, чесно повідом користувача.\n- Не видаляй задачі.\n- Відповідай українською мовою, коротко,\n  зрозуміло та доброзичливо.\n\n# Приклади маршрутизації\n\n«Додай задачу: замовити борошно»\n→ Add Task.\n\n«Які є задачі?»\n→ List Tasks.\n\n«Що в мене на сьогодні?»\n→ List Tasks.\n\n«Я купила борошно, познач як виконане»\n→ List Tasks → визначення ID → Complete Task."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a9e7b692-a2b3-4b0a-aa90-49471203b6dc",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "8c5a7279-1a63-4fc4-8df8-6f482e651f32",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "48GoPFFBhiPxjKLL",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Додає нову невиконану задачу до списку задач.\nВикористовуй цей інструмент, коли користувач\nпросить додати, створити або записати нову задачу.\nПередавай повний опис задачі в параметрі task_description.",
+        "workflowId": {
+          "__rl": true,
+          "value": "I7l7zNmTlaU6Gbca",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/I7l7zNmTlaU6Gbca",
+          "cachedResultName": "task-manager-add-task"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "task_description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('task_description', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "task_description"
+          ],
+          "schema": [
+            {
+              "id": "task_description",
+              "displayName": "task_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        208
+      ],
+      "id": "7164fe86-9976-4f03-b437-b3dd5f09ab92",
+      "name": "Call 'task-manager-add-task'"
+    },
+    {
+      "parameters": {
+        "description": "Повертає список усіх невиконаних задач разом з їхніми ID.\nВикористовуй цей інструмент, коли користувач просить показати список задач або коли потрібно знайти ID задачі для позначення її виконаною.",
+        "workflowId": {
+          "__rl": true,
+          "value": "MxBWyKXJoUaT0TJq",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/MxBWyKXJoUaT0TJq",
+          "cachedResultName": "task-manager-list-tasks"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        304
+      ],
+      "id": "e20b892c-b52f-437a-81ae-26354164d307",
+      "name": "Call 'task-manager-list-tasks'"
+    },
+    {
+      "parameters": {
+        "description": "Позначає задачу виконаною за її унікальним ID.\nВикористовуй цей інструмент, коли користувач повідомляє про виконання задачі або просить позначити її виконаною.\nЯкщо ID невідомий, спочатку отримай список невиконаних задач.\nПередавай числовий ID відповідної задачі в параметрі id.",
+        "workflowId": {
+          "__rl": true,
+          "value": "E9RR79J1pzudWE7R",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/E9RR79J1pzudWE7R",
+          "cachedResultName": "task-manager-complete-task"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('id', ``, 'number') }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        400
+      ],
+      "id": "265ce1c7-0e9e-49aa-9b88-9a5176aa5c20",
+      "name": "Call 'task-manager-complete-task'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'task-manager-add-task'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'task-manager-list-tasks'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'task-manager-complete-task'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5a0fb7cc-1684-448f-80bc-866136c442ef",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0edb8d3367525584936647f155504b1f068698639047df9e24bd865b52edffd5"
+  },
+  "nodeGroups": [],
+  "id": "E3y64eEINey2D8sx",
+  "tags": []
+}

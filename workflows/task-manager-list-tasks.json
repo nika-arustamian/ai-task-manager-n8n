@@ -1,0 +1,75 @@
+{
+  "name": "task-manager-list-tasks",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "652a4b37-ac54-45ba-9382-f2d18624dc88",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "GNk4U1wjwpynPYvL",
+          "mode": "list",
+          "cachedResultName": "tasks",
+          "cachedResultUrl": "/projects/dfWDJoilWFts8zUv/datatables/GNk4U1wjwpynPYvL"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "is_finished",
+              "condition": "isFalse"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "119d31ac-7afa-48a9-b285-4779744ee5af",
+      "name": "Get row(s)",
+      "alwaysOutputData": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "09f2ae04-85e5-49cd-b782-fda149dffb6c",
+  "meta": {
+    "instanceId": "0edb8d3367525584936647f155504b1f068698639047df9e24bd865b52edffd5"
+  },
+  "nodeGroups": [],
+  "id": "MxBWyKXJoUaT0TJq",
+  "tags": []
+}

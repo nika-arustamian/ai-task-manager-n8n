@@ -1,0 +1,102 @@
+{
+  "name": "task-manager-add-task",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "task_description"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d5236bae-c07f-481e-812e-f7fa15beedce",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "GNk4U1wjwpynPYvL",
+          "mode": "list",
+          "cachedResultName": "tasks",
+          "cachedResultUrl": "/projects/dfWDJoilWFts8zUv/datatables/GNk4U1wjwpynPYvL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "is_finished": false,
+            "task_description": "={{ $json.task_description }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "task_description",
+              "displayName": "task_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "is_finished",
+              "displayName": "is_finished",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5d0873b2-3296-4c4e-a84c-c20a01e2e32e",
+      "name": "Insert row"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "42f05239-e9b0-4830-913b-4ae76d0fd29b",
+  "meta": {
+    "instanceId": "0edb8d3367525584936647f155504b1f068698639047df9e24bd865b52edffd5"
+  },
+  "nodeGroups": [],
+  "id": "I7l7zNmTlaU6Gbca",
+  "tags": []
+}
